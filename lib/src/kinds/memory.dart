@@ -414,7 +414,7 @@ class _NBackViewState extends State<_NBackView> with Ticker {
   Widget build(BuildContext context) {
     final lang = play.lang;
     return Column(children: [
-      BrainBar(lang: lang, left: '${p.n}-back', status: started ? '${idx + 1}/${p.stream.length}' : bt(lang, 'tapWhenSame')),
+      BrainBar(lang: lang, left: bt(lang, 'nBack').replaceAll('#', '${p.n}'), status: started ? '${idx + 1}/${p.stream.length}' : bt(lang, 'tapWhenSame')),
       Expanded(
         child: LayoutBuilder(builder: (context, box) {
           final s = math.min(box.maxWidth - 40, box.maxHeight - 40) / 3;

@@ -119,7 +119,24 @@ class _StroopViewState extends State<_StroopView> with Ticker {
       Padding(
         padding: const EdgeInsets.all(12),
         child: Wrap(spacing: 12, runSpacing: 12, alignment: WrapAlignment.center, children: [
-          for (var c = 0; c < p.colors; c++) PadButton(color: kInkColors[c], size: 72, onTap: () => _answer(c)),
+          for (var c = 0; c < p.colors; c++)
+            PadButton(
+              color: kInkColors[c],
+              size: 72,
+              onTap: () => _answer(c),
+              // Renk körlüğü ayarında düğmelerde renk adı yazar (yalnız renge dayanma).
+              child: play.ctx.colorBlind
+                  ? Padding(
+                      padding: const EdgeInsets.all(4),
+                      child: FittedBox(
+                        child: Text(colorName(lang, c),
+                            style: TextStyle(
+                                fontWeight: FontWeight.w800,
+                                color: kInkColors[c].computeLuminance() > 0.45 ? Colors.black : Colors.white)),
+                      ),
+                    )
+                  : null,
+            ),
         ]),
       ),
       const SizedBox(height: 8),
