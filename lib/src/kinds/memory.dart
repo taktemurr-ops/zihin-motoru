@@ -291,6 +291,21 @@ class NBackPuzzle extends BPuzzle {
   bool isMatch(int i) => i >= n && stream[i] == stream[i - n];
 }
 
+/// Dengeli doğruluk: eşleşmeleri yakalama oranı ile eşleşmeyenlerde
+/// dokunmama oranının ortalaması. Hiç dokunmamak (ya da her şeye dokunmak)
+/// %50 verir; eşleşmeler azınlıkta olduğu için düz doğruluk oranında hiç
+/// oynamadan kazanılabiliyordu.
+double nBackAccuracy(NBackPuzzle p, int hits, int falseAlarms) {
+  var m = 0;
+  for (var i = 0; i < p.stream.length; i++) {
+    if (p.isMatch(i)) m++;
+  }
+  final non = p.stream.length - m;
+  final hitRate = m == 0 ? 1.0 : hits / m;
+  final crRate = non == 0 ? 1.0 : (non - falseAlarms) / non;
+  return (hitRate + crRate) / 2;
+}
+
 class NBackKind extends BrainKind {
   @override
   String get id => 'n-geri';
@@ -337,7 +352,7 @@ class _NBackView extends StatefulWidget {
 
 class _NBackViewState extends State<_NBackView> with Ticker {
   late NBackPuzzle p;
-  int idx = -1, good = 0, hits = 0;
+  int idx = -1, good = 0, hits = 0, falseAlarms = 0;
   bool pressed = false, started = false, visible = false;
   String feedback = '';
 
@@ -361,6 +376,7 @@ class _NBackViewState extends State<_NBackView> with Ticker {
       final m = p.isMatch(idx);
       if (m == pressed) good++;
       if (m && pressed) hits++;
+      if (!m && pressed) falseAlarms++;
     }
     if (idx + 1 >= p.stream.length) return _finish();
     setState(() {
@@ -384,7 +400,7 @@ class _NBackViewState extends State<_NBackView> with Ticker {
 
   void _finish() {
     ended = true;
-    final acc = good / p.stream.length;
+    final acc = nBackAccuracy(p, hits, falseAlarms);
     if (acc >= 0.75) {
       play.ctx.sfx(Sfx.win);
       play.win(score: (acc * 500).round() + hits * 20, stars: starsBy(acc), seconds: seconds, correct: good);

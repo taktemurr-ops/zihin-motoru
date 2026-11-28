@@ -439,6 +439,9 @@ class ReactionKind extends BrainKind {
   Widget build(BrainPlay play) => _ReactionView(play: play);
 }
 
+/// Bu süreden önce gelen dokunuş tepki değil, tahmindir (yanlış başlangıç).
+const kFalseStartMs = 100;
+
 class _ReactionView extends StatefulWidget {
   final BrainPlay play;
   const _ReactionView({required this.play});
@@ -501,8 +504,11 @@ class _ReactionViewState extends State<_ReactionView> with Ticker {
 
   void _tap() {
     if (!started) return _start();
-    if (ended || responded) return;
-    if (!showing) {
+    if (ended || responded || idx < 0) return;
+    if (!showing || sw.elapsedMilliseconds < kFalseStartMs) {
+      // Erken dokunuş (işaret gelmeden ya da insanın tepki veremeyeceği kadar
+      // çabuk): bu deneme hatalı sayılır. Yoksa sürekli dokunarak kazanılırdı.
+      responded = true;
       play.ctx.sfx(Sfx.error);
       setState(() => fb = '✗');
       return;

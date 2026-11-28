@@ -7,6 +7,7 @@ import 'package:studio_core/core/rng.dart';
 import '../core.dart';
 import '../studio_chrome.dart';
 import '../texts.dart';
+import 'speed.dart' show kFalseStartMs;
 
 // ================================================================ Kestirme Ustası
 
@@ -767,8 +768,10 @@ class _FlankViewState extends State<_FlankView> with Ticker {
 
   void _press(int side) {
     if (!started) return _start();
-    if (ended || responded) return;
-    if (!showing) {
+    if (ended || responded || idx < 0) return;
+    if (!showing || sw.elapsedMilliseconds < kFalseStartMs) {
+      // Erken dokunuş: bu deneme hatalı (bkz. Tepki Testi).
+      responded = true;
       play.ctx.sfx(Sfx.error);
       setState(() => fb = '✗');
       return;
