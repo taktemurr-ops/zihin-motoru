@@ -299,9 +299,16 @@ class _PalaceViewState extends State<_PalaceView> with Ticker {
             child: Center(child: _itemIcon(p.items[at], 52)),
           ),
           const SizedBox(width: 12),
-          Expanded(child: Text(pz(lang, 'pz_imagine'), style: txt)),
-          const SizedBox(width: 8),
-          FilledButton.icon(onPressed: _studyNext, icon: const Icon(Icons.skip_next), label: Text(pz(lang, 'pz_next'))),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+              Text(pz(lang, 'pz_imagine'), style: txt),
+              const SizedBox(height: 6),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: FilledButton.icon(onPressed: _studyNext, icon: const Icon(Icons.skip_next), label: Text(pz(lang, 'pz_next'))),
+              ),
+            ]),
+          ),
         ]);
       case 'recall':
         final spot = p.order[at];
