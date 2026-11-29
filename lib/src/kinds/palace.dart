@@ -26,9 +26,10 @@ const kPalaceItems = <IconData>[
   Icons.nightlight, Icons.toys, Icons.sports_basketball,
 ];
 
+/// Açık durak zemininde okunur (kontrast ≥ 3) koyu tonlar.
 const kPalaceItemColors = <Color>[
-  Color(0xFFE07A5F), Color(0xFF3D85C6), Color(0xFF81B29A), Color(0xFFF2CC8F), Color(0xFF9B72AA), Color(0xFF56B4D3),
-  Color(0xFFE76F51), Color(0xFF2A9D8F),
+  Color(0xFFB5523A), Color(0xFF2F6AA3), Color(0xFF3F7F5F), Color(0xFF8C5E12), Color(0xFF7A4F8C), Color(0xFF22708F),
+  Color(0xFFA8432A), Color(0xFF1F6B62),
 ];
 
 String pz(String lang, String key, [Map<String, Object> a = const {}]) {
@@ -277,7 +278,17 @@ class _PalaceViewState extends State<_PalaceView> with Ticker {
           Text(pz(lang, 'pz_intro'), textAlign: TextAlign.center, style: txt),
           if (hint.isNotEmpty) Text(hint, textAlign: TextAlign.center, style: const TextStyle(color: kStudioSubtle)),
           const SizedBox(height: 10),
-          StudioButton.hot(label: pz(lang, 'pz_start'), icon: Icons.directions_walk, onPressed: _start),
+          FilledButton.icon(
+            style: FilledButton.styleFrom(
+              backgroundColor: const Color(0xFFF2C94C),
+              foregroundColor: const Color(0xFF22303F),
+              minimumSize: const Size(200, 52),
+              textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+            ),
+            onPressed: _start,
+            icon: const Icon(Icons.directions_walk),
+            label: Text(pz(lang, 'pz_start')),
+          ),
         ]);
       case 'study':
         body = Row(children: [
