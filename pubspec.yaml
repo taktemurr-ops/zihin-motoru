@@ -12,7 +12,7 @@ dependencies:
   studio_core:
     git:
       url: https://github.com/taktemurr-ops/studio-core
-      ref: 27330cd30b8fbedd4d33cf8cb781cd3bb8376dd8
+      ref: fdcc42fdd4862af7ffa0715e5e192df7cd6828ab
 
 dev_dependencies:
   flutter_test:
