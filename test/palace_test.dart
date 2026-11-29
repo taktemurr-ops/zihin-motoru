@@ -62,7 +62,7 @@ void main() {
         addTearDown(tester.view.reset);
         final rules = brainRulesFor('oyun-hafiza-sarayi', 'hafiza-sarayi');
         final gl = rules.build(LevelPlanner(gameId: rules.gameId, optionalMechanics: const []).spec(5));
-        final p = (gl.puzzle as BLevel).puzzle as PalacePuzzle;
+        final p = gl.puzzle.puzzle as PalacePuzzle;
         final out = <RoundResult>[];
         await tester.pumpWidget(MaterialApp(
           home: Directionality(
@@ -97,7 +97,7 @@ void main() {
   testWidgets('yanlış yanıtlarla kaybedilir', (tester) async {
     final rules = brainRulesFor('oyun-hafiza-sarayi', 'hafiza-sarayi');
     final gl = rules.build(LevelPlanner(gameId: rules.gameId, optionalMechanics: const []).spec(3));
-    final p = (gl.puzzle as BLevel).puzzle as PalacePuzzle;
+    final p = gl.puzzle.puzzle as PalacePuzzle;
     final out = <RoundResult>[];
     await tester.pumpWidget(MaterialApp(home: Scaffold(body: BrainStage(ctx: _ctx(gl, 'tr', out), rules: rules))));
     await tester.tap(find.byIcon(Icons.directions_walk));
