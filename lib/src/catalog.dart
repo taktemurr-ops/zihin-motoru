@@ -5,6 +5,7 @@ import 'kinds/faces.dart';
 import 'kinds/focus.dart';
 import 'kinds/logic.dart';
 import 'kinds/memory.dart';
+import 'kinds/palace.dart';
 import 'kinds/speed.dart';
 
 /// Zihin antrenmanı türleri.
@@ -27,6 +28,7 @@ const Map<String, BrainKind> kBrainKinds = {
   'kestirme': EstimateKind(),
   'iz-surme': TrailKind(),
   'ok-yonu': FlankerKind(),
+  'hafiza-sarayi': PalaceKind(),
 };
 
 BrainRules brainRulesFor(String gameId, String kind) => brainRules(gameId, kBrainKinds[kind]!);
